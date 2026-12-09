@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: your name -->
+<title>Your Name — Medical Imaging &amp; Deep Learning</title>
+<meta name="description" content="Undergraduate researcher at NITK Surathkal working on medical image analysis and deep learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --line: #e6e3dc;
+    --accent: #0f6e6e;
+    --accent-soft: #e3f1f0;
+    --tag: #f1efea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121314;
+      --surface: #1a1c1e;
+      --text: #ececec;
+      --muted: #a0a4a8;
+      --line: #2c2f33;
+      --accent: #5cc8c0;
+      --accent-soft: #17302e;
+      --tag: #24272a;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .inner {
+    max-width: 860px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  nav .brand { font-family: "Fraunces", serif; font-weight: 600; color: var(--text); font-size: 18px; }
+  nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+  nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+  nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+  main { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+  .hero {
+    display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: center;
+    padding: 64px 0 48px;
+  }
+  .avatar {
+    width: 170px; height: 170px; border-radius: 50%;
+    object-fit: cover; background: var(--accent-soft);
+    border: 1px solid var(--line);
+  }
+  .hero h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 40px; line-height: 1.15; }
+  .hero .role { color: var(--muted); margin: 6px 0 16px; }
+  .hero p.bio { max-width: 560px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .links a {
+    font-size: 14px; font-weight: 500;
+    padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+    color: var(--text); background: var(--surface);
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+  h2 {
+    font-family: "Fraunces", serif; font-weight: 600; font-size: 26px; margin-bottom: 24px;
+  }
+
+  .interests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .tag {
+    font-size: 13px; padding: 3px 10px; border-radius: 6px;
+    background: var(--tag); color: var(--muted);
+  }
+
+  .news li { list-style: none; display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 6px 0; }
+  .news .date { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); padding-top: 2px; }
+
+  .pub {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .pub .venue {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 6px; margin-bottom: 10px;
+  }
+  .pub h3 { font-size: 17px; font-weight: 600; line-height: 1.4; }
+  .pub .authors { color: var(--muted); font-size: 14px; margin: 4px 0 2px; }
+  .pub .authors strong { color: var(--text); }
+  .pub .meta { font-size: 14px; font-style: italic; color: var(--muted); }
+
+  .entry { padding: 4px 0 28px; }
+  .entry:last-child { padding-bottom: 0; }
+  .entry-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .entry h3 { font-size: 17px; font-weight: 600; }
+  .entry .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+  .entry .sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .entry ul { padding-left: 20px; }
+  .entry li { margin: 4px 0; }
+  .entry .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .metric { font-weight: 600; }
+
+  .projects { display: grid; gap: 18px; }
+  .project {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px;
+  }
+  .project .actions { margin-top: 10px; font-size: 14px; display: flex; gap: 16px; }
+
+  .skills { display: grid; grid-template-columns: 190px 1fr; gap: 10px 20px; }
+  .skills dt { font-weight: 600; font-size: 14px; }
+  .skills dd { color: var(--muted); font-size: 15px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 32px 24px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 40px; text-align: left; }
+    .avatar { width: 120px; height: 120px; }
+    .hero h1 { font-size: 32px; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 12px; }
+    .news li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <!-- EDIT: your name -->
+    <a href="#" class="brand">Your Name</a>
+    <ul>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <header class="hero">
+    <!-- EDIT: put a photo named profile.jpg next to this file -->
+    <img class="avatar" src="profile.jpg" alt="Photo of Your Name" onerror="this.style.visibility='hidden'">
+    <div>
+      <h1>Your Name</h1>
+      <p class="role">B.Tech in Information Technology · National Institute of Technology Karnataka, Surathkal</p>
+      <p class="bio">
+        I'm an undergraduate researcher working on deep learning for medical image analysis:
+        segmentation, detection and disease classification across MRI, mammography and echocardiography.
+        I'm especially interested in parameter-efficient adaptation of foundation models,
+        multimodal fusion of imaging and clinical data, and models that can be trusted and interpreted.
+      </p>
+      <div class="interests" style="margin-top:14px">
+        <span class="tag">Medical Image Analysis</span>
+        <span class="tag">3D Segmentation</span>
+        <span class="tag">Multimodal Learning</span>
+        <span class="tag">Self-Supervised Learning</span>
+        <span class="tag">Interpretability</span>
+      </div>
+      <!-- EDIT: replace the # links with your real ones; delete any you don't want -->
+      <div class="links">
+        <a href="mailto:you@example.com">Email</a>
+        <a href="https://github.com/YOUR-USERNAME">GitHub</a>
+        <a href="https://scholar.google.com/">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a>
+        <a href="cv.pdf">CV (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">Dec 2026</span><span>Our paper on longitudinal Alzheimer's disease classification was accepted for publication in <em>BMC Medical Imaging</em>.</span></li>
+      <li><span class="date">May 2026</span><span>Started as a Practical Trainee at Bhabha Atomic Research Centre (BARC), Mumbai, working on mammography analysis.</span></li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub">
+      <span class="venue">BMC Medical Imaging · Accepted 2026</span>
+      <!-- EDIT: use the exact title of the accepted paper -->
+      <h3>Alzheimer's Disease Classification from Longitudinal MRI and Clinical Data</h3>
+      <!-- EDIT: full author list in published order; keep your name in <strong> -->
+      <p class="authors"><strong>Your Name</strong>, Co-author(s)</p>
+      <p class="meta">BMC Medical Imaging, 2026 (in press)</p>
+      <div class="project actions" style="padding:0;border:0;background:none;margin-top:10px">
+        <a href="https://github.com/YOUR-USERNAME/REPO">Code</a>
+        <!-- Add once the DOI is out: <a href="https://doi.org/...">Paper</a> -->
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Research Experience</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Practical Trainee</h3>
+        <span class="when">May – Jul 2026</span>
+      </div>
+      <p class="sub">Bhabha Atomic Research Centre (BARC) · Mumbai, Maharashtra</p>
+      <ul>
+        <li>Built a U-Net segmentation model with an SSL-pretrained ConvNeXt V2 backbone to segment six breast anatomical regions (pectoral muscle, nipple and four quadrants) across MLO and CC mammogram views, reaching <span class="metric">0.80 mIoU</span> after fine-tuning on institutional data.</li>
+        <li>Built an FCOS-based mass detection model on the same SSL-pretrained ConvNeXt V2 backbone for mammographic mass localization, using transfer from SSL pretraining on public mammography data.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Mammography</span><span class="tag">ConvNeXt V2</span><span class="tag">SSL</span><span class="tag">U-Net</span><span class="tag">FCOS</span>
+      </div>
+    </div>
+
+    <h2 style="margin-top:28px">Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <h3>National Institute of Technology Karnataka, Surathkal</h3>
+        <span class="when">2023 – Present</span>
+      </div>
+      <p class="sub">Bachelor of Technology in Information Technology</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <div class="project entry">
+        <div class="entry-head">
+          <h3>Text-Guided 3D Brain Tumour Segmentation</h3>
+          <span class="when">Aug – Oct 2026</span>
+        </div>
+        <ul>
+          <li>A parameter-efficient 3D brain tumour segmentation framework on BraTS 2020, extending Tri-Plane Mamba (Wang et al.) to adapt a frozen SAM ViT-B encoder to volumetric MRI with LoRA and Mamba adapters.</li>
+          <li>Dual-stage FiLM conditioning that routes location and descriptor text to separate adapter stages.</li>
+          <li>Mean Dice of <span class="metric">0.812</span> (0.891 WT, 0.815 TC, 0.728 ET) and HD95 of <span class="metric">8.4 / 5.5 / 5.8 mm</span> on a held-out test set.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">SAM</span><span class="tag">Mamba</span><span class="tag">LoRA</span><span class="tag">FiLM</span><span class="tag">BraTS</span>
+        </div>
+      </div>
+
+      <div class="project entry">
+        <div class="entry-head">
+          <h3>Alzheimer's Disease Classification from Longitudinal MRI and Clinical Data</h3>
+          <span class="when">Feb – Apr 2026</span>
+        </div>
+        <ul>
+          <li>Multimodal framework combining a 2.5D MRI representation, a 2D CNN with spatial and slice attention, and BiLSTM temporal modelling over longitudinal ADNI scans.</li>
+          <li>Residual gated fusion module that adaptively combines MRI features with clinical and neuropsychological features: mean AUC <span class="metric">0.870</span> and balanced accuracy <span class="metric">0.802</span> over 5-fold cross-validation.</li>
+          <li>Grad-CAM analysis showing the model attends to anatomically relevant regions linked to Alzheimer's-related structural change.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">ADNI</span><span class="tag">BiLSTM</span><span class="tag">Attention</span><span class="tag">Gated Fusion</span><span class="tag">Grad-CAM</span>
+        </div>
+        <div class="actions">
+          <a href="#publications">Paper (BMC Medical Imaging)</a>
+          <a href="https://github.com/YOUR-USERNAME/REPO">Code</a>
+        </div>
+      </div>
+
+      <div class="project entry">
+        <div class="entry-head">
+          <h3>Ret-UNet Reimplementation</h3>
+          <span class="when">Feb – Apr 2026</span>
+        </div>
+        <ul>
+          <li>Reimplemented Ret-UNet (Guo et al.) to study Self-Retention mechanisms and Euclidean distance-based spatial shape priors inside a U-Net encoder-decoder with skip connections and deep supervision.</li>
+          <li>Reproduced the Ret Block, which pairs depthwise convolution for local context with a Self-Retention module for global spatial relationships.</li>
+          <li>On CAMUS: <span class="metric">88.72%</span> mean Dice, HD95 of <span class="metric">2.13 mm</span> and <span class="metric">0.806 mIoU</span> across LV endocardium, LV epicardium and left atrium.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Echocardiography</span><span class="tag">CAMUS</span><span class="tag">Retention</span><span class="tag">U-Net</span>
+        </div>
+        <div class="actions">
+          <a href="https://github.com/YOUR-USERNAME/REPO">Code</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python</dd>
+      <dt>Frameworks</dt><dd>PyTorch, MONAI, Hugging Face, scikit-learn</dd>
+      <dt>Libraries &amp; tools</dt><dd>NumPy, Pandas, Matplotlib, Jupyter</dd>
+      <dt>Deep learning</dt><dd>CNNs, BiLSTM, attention, U-Net, FCOS, self-supervised learning, transfer learning, SAM, FiLM conditioning, Grad-CAM</dd>
+      <dt>Medical imaging</dt><dd>FSL (BET, FLIRT, FAST), dcm2niix, NIfTI processing</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="y"></span> Your Name · Last updated December 2026
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
